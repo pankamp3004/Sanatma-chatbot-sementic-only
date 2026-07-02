@@ -28,6 +28,9 @@ transformers==5.3.0
 tokenizers==0.22.2
 huggingface-hub==1.7.1
 safetensors==0.7.0
+# Install torch CPU-only to avoid 2.5 GB CUDA wheels (project uses device="cpu")
+# pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+# The Dockerfile handles this automatically. For local install run the line above manually.
 torch==2.10.0
 
 # ── Data / numerics ───────────────────────────────────────────────────────

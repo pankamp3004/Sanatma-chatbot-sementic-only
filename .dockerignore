@@ -1,20 +1,30 @@
+# Large data — never bake into the image
 .dvc/
-.dvc/cache/
 finalized_data/
+
+# Dev / scratch folders
 Faltu-Folder/
 frontend/
 .venv/
+logs/
+
+# Python bytecode
 __pycache__/
 *.pyc
 *.pyo
 *.pyd
+*.pdb
+
+# Secrets — always injected at runtime via --env-file or ECS task env
 .env
 .env.*
-logs/
-*.log
+
+# Local dev infra (not needed in prod image)
+docker-compose.yml
+
+# Repo / docs noise
 .git/
 .gitignore
-docker-compose.yml
-README*
 *.md
+README*
 uv.lock
